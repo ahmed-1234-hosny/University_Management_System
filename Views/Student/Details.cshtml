@@ -1,0 +1,102 @@
+@model Student
+@{
+    ViewData["Title"] = "تفاصيل الطالب";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-user me-2 text-info"></i>تفاصيل الطالب</h2>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="fas fa-edit me-1"></i> تعديل
+        </a>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-right me-1"></i> رجوع
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">البيانات الشخصية</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless mb-0">
+                    <tr>
+                        <td class="fw-bold text-muted" style="width:40%">رقم الطالب</td>
+                        <td>@Model.Id</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">الاسم</td>
+                        <td>@Model.Name</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">البريد</td>
+                        <td>@Model.Email</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">الحالة</td>
+                        <td>
+                            @switch (Model.StudentStatus)
+                            {
+                                case StudentStatus.Active:
+                                    <span class="badge bg-success">نشط</span>
+                                    break;
+                                case StudentStatus.Inactive:
+                                    <span class="badge bg-secondary">غير نشط</span>
+                                    break;
+                                case StudentStatus.Graduated:
+                                    <span class="badge bg-info">متخرج</span>
+                                    break;
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">تاريخ الإضافة</td>
+                        <td>@Model.CreatedDate.ToString("yyyy/MM/dd")</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">الكورسات المسجلة (@Model.Enrollments.Count)</h5>
+                <a asp-controller="Enrollment" asp-action="Register" class="btn btn-sm btn-light">
+                    <i class="fas fa-plus me-1"></i> تسجيل في كورس
+                </a>
+            </div>
+            <div class="card-body p-0">
+                @if (!Model.Enrollments.Any())
+                {
+                    <p class="text-muted text-center py-4">لم يسجل في أي كورس بعد</p>
+                }
+                else
+                {
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>الكورس</th>
+                                <th>الساعات</th>
+                                <th>تاريخ التسجيل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var enrollment in Model.Enrollments)
+                            {
+                                <tr>
+                                    <td>@enrollment.Course?.Title</td>
+                                    <td>@enrollment.Course?.Credit</td>
+                                    <td>@enrollment.EnrolledOn.ToString("yyyy/MM/dd")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,76 @@
+@model Course
+@{
+    ViewData["Title"] = "تفاصيل الكورس";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-book me-2 text-info"></i>تفاصيل الكورس</h2>
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="fas fa-edit me-1"></i> تعديل
+        </a>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-right me-1"></i> رجوع
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">بيانات الكورس</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless mb-0">
+                    <tr>
+                        <td class="fw-bold text-muted">رقم الكورس</td>
+                        <td>@Model.Id</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">الاسم</td>
+                        <td>@Model.Title</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-muted">الساعات</td>
+                        <td><span class="badge bg-secondary">@Model.Credit ساعة</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">الطلاب المسجلون (@Model.Enrollments.Count)</h5>
+            </div>
+            <div class="card-body p-0">
+                @if (!Model.Enrollments.Any())
+                {
+                    <p class="text-muted text-center py-4">لا يوجد طلاب مسجلون في هذا الكورس</p>
+                }
+                else
+                {
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>اسم الطالب</th>
+                                <th>تاريخ التسجيل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var enrollment in Model.Enrollments)
+                            {
+                                <tr>
+                                    <td>@enrollment.Student?.Name</td>
+                                    <td>@enrollment.EnrolledOn.ToString("yyyy/MM/dd")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</div>

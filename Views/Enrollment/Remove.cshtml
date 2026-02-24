@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "إلغاء تسجيل طالب";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-user-minus me-2 text-danger"></i>إلغاء تسجيل طالب من كورس</h2>
+</div>
+
+<div class="card border-danger" style="max-width: 500px;">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0"><i class="fas fa-times-circle me-2"></i>إلغاء التسجيل</h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Remove" method="post">
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label class="form-label fw-bold">الطالب</label>
+                <select name="studentId" class="form-select" asp-items="ViewBag.Students">
+                    <option value="">-- اختر الطالب --</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-bold">الكورس</label>
+                <select name="courseId" class="form-select" asp-items="ViewBag.Courses">
+                    <option value="">-- اختر الكورس --</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash me-1"></i> إلغاء التسجيل
+            </button>
+        </form>
+    </div>
+</div>

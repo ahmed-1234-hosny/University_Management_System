@@ -1,0 +1,86 @@
+@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+<h2 class="mb-4"><i class="fas fa-tachometer-alt me-2 text-primary"></i>لوحة التحكم</h2>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card text-center border-0" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+            <div class="card-body py-4">
+                <i class="fas fa-user-graduate fa-3x mb-3 opacity-75"></i>
+                <h1 class="display-4 fw-bold">@ViewBag.TotalStudents</h1>
+                <p class="lead mb-0">إجمالي الطلاب</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+                <a href="/Student" class="btn btn-light btn-sm">عرض الكل <i class="fas fa-arrow-left ms-1"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center border-0" style="background: linear-gradient(135deg, #f093fb, #f5576c); color: white;">
+            <div class="card-body py-4">
+                <i class="fas fa-book fa-3x mb-3 opacity-75"></i>
+                <h1 class="display-4 fw-bold">@ViewBag.TotalCourses</h1>
+                <p class="lead mb-0">إجمالي الكورسات</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+                <a href="/Course" class="btn btn-light btn-sm">عرض الكل <i class="fas fa-arrow-left ms-1"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center border-0" style="background: linear-gradient(135deg, #4facfe, #00f2fe); color: white;">
+            <div class="card-body py-4">
+                <i class="fas fa-clipboard-list fa-3x mb-3 opacity-75"></i>
+                <h1 class="display-4 fw-bold">@ViewBag.TotalEnrollments</h1>
+                <p class="lead mb-0">إجمالي التسجيلات</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+                <a href="/Enrollment/Register" class="btn btn-light btn-sm">تسجيل جديد <i class="fas fa-arrow-left ms-1"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>إجراءات سريعة</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="/Student/Create" class="btn btn-outline-primary text-start">
+                        <i class="fas fa-user-plus me-2"></i>إضافة طالب جديد
+                    </a>
+                    <a href="/Course/Create" class="btn btn-outline-success text-start">
+                        <i class="fas fa-book-medical me-2"></i>إضافة كورس جديد
+                    </a>
+                    <a href="/Enrollment/Register" class="btn btn-outline-info text-start">
+                        <i class="fas fa-clipboard-check me-2"></i>تسجيل طالب في كورس
+                    </a>
+                    <a href="/Enrollment/Remove" class="btn btn-outline-danger text-start">
+                        <i class="fas fa-user-minus me-2"></i>إلغاء تسجيل طالب
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>عن النظام</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">نظام إدارة الجامعة (UMS) يتيح لك:</p>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>إدارة بيانات الطلاب بالكامل</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>إدارة الكورسات والساعات المعتمدة</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>تسجيل الطلاب في الكورسات</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>متابعة حالة كل طالب</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
